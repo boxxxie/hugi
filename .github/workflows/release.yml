@@ -66,7 +66,7 @@ jobs:
       - name: Setup Odin compiler
         uses: laytan/setup-odin@v2
         with:
-          release: dev-2026-10
+          release: dev-2026-12
           token: ${{ secrets.GITHUB_TOKEN }}
           cache: false
 

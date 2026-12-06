@@ -31,15 +31,16 @@ check:
 	$(ODIN) check tests -no-entry-point $(COLS) $(FULL_FLAGS)
 	$(ODIN) check specs -no-entry-point $(COLS) $(FULL_FLAGS)
 
+# Run specs single-threaded: cli_e2e os.process_exec forks while sibling threads hold flock'd xitdb FDs (O_CLOEXEC closes only at execve).
 specs: $(HUGI_BIN)
 	@mkdir -p .tmp
-	$(ODIN) test specs -out:.tmp/hugi_specs $(COLS) $(FULL_FLAGS) $(TEST_FLAGS)
+	$(ODIN) test specs -out:.tmp/hugi_specs $(COLS) $(FULL_FLAGS) $(TEST_FLAGS) -define:ODIN_TEST_THREADS=1
 
 test: $(HUGI_BIN)
 	@mkdir -p .tmp
 	$(ODIN) test tests -out:.tmp/hugi_tests $(COLS) $(FULL_FLAGS) $(TEST_FLAGS)
 	$(ODIN) test cmd/hugi -out:.tmp/hugi_cli_tests $(COLS) $(FULL_FLAGS) $(TEST_FLAGS)
-	$(ODIN) test specs -out:.tmp/hugi_specs $(COLS) $(FULL_FLAGS) $(TEST_FLAGS)
+	$(ODIN) test specs -out:.tmp/hugi_specs $(COLS) $(FULL_FLAGS) $(TEST_FLAGS) -define:ODIN_TEST_THREADS=1
 
 example: build
 	@mkdir -p .tmp
